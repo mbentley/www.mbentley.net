@@ -1,4 +1,4 @@
-languageCode: en-us
+locale: en-US
 title: mbentley.net
 baseurl: https://www.mbentley.net/
 theme: prologue
@@ -15,7 +15,7 @@ params:
       link: https://www.linkedin.com/in/matthewbbentley
     - medium: Facebook
       icon: fab fa-facebook
-      link: http://www.facebook.com/matthew.b.bentley
+      link: https://www.facebook.com/matthew.b.bentley
     - medium: Bluesky
       icon: fab fa-bluesky
       link: https://bsky.app/profile/mbentley.net
