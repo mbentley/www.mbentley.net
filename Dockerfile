@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # build
 FROM mbentley/hugo:latest AS build
 LABEL maintainer="Matt Bentley <mbentley@mbentley.net>"
@@ -13,4 +14,6 @@ RUN hugo --logLevel info &&\
 FROM mbentley/nginx:latest
 LABEL maintainer="Matt Bentley <mbentley@mbentley.net>"
 
-COPY --from=build /data/public /var/www
+# --link layers don't depend on the layers below them, so the site content stays cached (and the push can skip it)
+#   when the nginx base image changes
+COPY --link --from=build /data/public /var/www
